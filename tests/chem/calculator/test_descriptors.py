@@ -31,9 +31,10 @@
 # If not, see https://interoperable-europe.ec.europa.eu/licence/bsd-3-clause-new-or-revised-license .
 # It is the responsibility of mlchem users to familiarise themselves with all dependencies and their associated licenses.
 
-import pytest
-import pandas as pd
+import warnings
 import numpy as np
+import pandas as pd
+import pytest
 from mlchem.chem.calculator.descriptors import (get_rdkitDesc,
                                                 get_mordredDesc,
                                                 get_allDesc,
@@ -167,9 +168,14 @@ def test_get_allDesc_invalid_input():
 
 
 def test_get_atomicDesc_valid_input():
-    with pytest.warns(UserWarning, match=r"In v1\.1\.4, get_atomicDesc changed arguments"):
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter('always')
         result = get_atomicDesc('CCO', add_hydrogens=False, is_3d=False)
 
+    assert not any(
+        'In v1.1.4, get_atomicDesc changed arguments' in str(warning.message)
+        for warning in caught
+    )
     assert isinstance(result, pd.DataFrame)
     assert result.shape[0] == 3
     assert 'total_degree' in result.columns
@@ -180,8 +186,9 @@ def test_get_atomicDesc_valid_input():
 
 
 def test_get_atomicDesc_pads_to_max_atoms():
-    with pytest.warns(UserWarning, match=r"In v1\.1\.4, get_atomicDesc changed arguments"):
-        result = get_atomicDesc('CCO', max_atoms=5, pad_value=-1, add_hydrogens=False, is_3d=False)
+    result = get_atomicDesc(
+        'CCO', max_atoms=5, pad_value=-1, add_hydrogens=False, is_3d=False
+    )
 
     assert result.shape[0] == 5
     assert (result.iloc[3:] == -1).all().all()
@@ -189,16 +196,16 @@ def test_get_atomicDesc_pads_to_max_atoms():
 
 @pytest.mark.parametrize('max_atoms', [0, -1])
 def test_get_atomicDesc_rejects_non_positive_max_atoms(max_atoms):
-    with pytest.warns(UserWarning, match=r"In v1\.1\.4, get_atomicDesc changed arguments"):
-        with pytest.raises(ValueError, match="'max_atoms' must be None or a positive integer"):
-            get_atomicDesc('CCO', max_atoms=max_atoms, add_hydrogens=False, is_3d=False)
+    with pytest.raises(ValueError, match="'max_atoms' must be None or a positive integer"):
+        get_atomicDesc(
+            'CCO', max_atoms=max_atoms, add_hydrogens=False, is_3d=False
+        )
 
 
 def test_get_atomicDesc_invalid_smiles():
     # Test with invalid SMILES input
-    with pytest.warns(UserWarning, match=r"In v1\.1\.4, get_atomicDesc changed arguments"):
-        with pytest.raises(RuntimeError):
-            get_atomicDesc('invalid_smiles')
+    with pytest.raises(RuntimeError):
+        get_atomicDesc('invalid_smiles')
 
 
 def test_get_chemotypes_default_dict():

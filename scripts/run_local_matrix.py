@@ -45,6 +45,7 @@ from __future__ import annotations
 import argparse
 import subprocess
 import sys
+import warnings
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
@@ -357,7 +358,10 @@ def main() -> int:
     parser.add_argument(
         "--skip-install",
         action="store_true",
-        help="Deprecated compatibility flag. Install steps are skipped by default.",
+        help=(
+            "Deprecated compatibility flag with no effect. Use --full-install "
+            "to run installation steps."
+        ),
     )
     parser.add_argument(
         "--live-output",
@@ -385,6 +389,14 @@ def main() -> int:
         ),
     )
     args = parser.parse_args()
+
+    if args.skip_install:
+        warnings.warn(
+            "--skip-install is deprecated and has no effect; installation is "
+            "skipped by default. Use --full-install to enable installation.",
+            FutureWarning,
+            stacklevel=2,
+        )
 
     allow_314_failure = args.allow_314_failure and not args.strict_314
     pytest_args = args.pytest_args if args.pytest_args else ["-vv", "tests"]

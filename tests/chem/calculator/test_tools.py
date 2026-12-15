@@ -85,18 +85,31 @@ def test_calc_logD_HH_acid():
     pH, logP, pKa = 7.4, 1.0, 4.75
     behaviour = 'acid'
     result = calc_logD_HH(pH, logP, pKa, behaviour)
-    assert isinstance(result, tuple)
-    assert len(result) == 3
-    assert result[1] < logP
+    ionised_to_neutral_ratio = 10 ** (pH - pKa)
+    expected_fraction = ionised_to_neutral_ratio / (1 + ionised_to_neutral_ratio)
+    expected_logD = logP - math.log10(1 + ionised_to_neutral_ratio)
+
+    assert result == pytest.approx(
+        (ionised_to_neutral_ratio, expected_fraction, expected_logD)
+    )
 
 
 def test_calc_logD_HH_base():
     pH, logP, pKa = 7.4, 1.0, 9.25
     behaviour = 'base'
     result = calc_logD_HH(pH, logP, pKa, behaviour)
-    assert isinstance(result, tuple)
-    assert len(result) == 3
-    assert result[1] < logP
+    ionised_to_neutral_ratio = 10 ** (pKa - pH)
+    expected_fraction = ionised_to_neutral_ratio / (1 + ionised_to_neutral_ratio)
+    expected_logD = logP - math.log10(1 + ionised_to_neutral_ratio)
+
+    assert result == pytest.approx(
+        (ionised_to_neutral_ratio, expected_fraction, expected_logD)
+    )
+
+
+def test_calc_logD_HH_rejects_unknown_behaviour():
+    with pytest.raises(ValueError, match="'behaviour' must be either 'acid' or 'base'"):
+        calc_logD_HH(7.4, 1.0, 4.75, 'typo')  # type: ignore[arg-type]
 
 
 def test_calc_centroid():

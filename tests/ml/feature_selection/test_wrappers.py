@@ -540,15 +540,36 @@ def test_combinatorial_lower_reliability_ranks_both_stages_and_best_record(n_job
 
 def test_combinatorial_selection_display_best_logs_summary(fitted_cs_stage_2, caplog):
     fitted_cs_stage_2.set_log_level('INFO')
+    expected = fitted_cs_stage_2.df_results_stage2.iloc[0]
+    caplog.clear()
 
-    with pytest.raises(DeprecationWarning):
+    with pytest.warns(FutureWarning, match='use df_results_stage2 directly'):
         with caplog.at_level(logging.INFO, logger='mlchem.ml.feature_selection.wrappers'):
-            fitted_cs_stage_2.display_best(row=1)
+            result = fitted_cs_stage_2.display_best(row=1)
 
+    assert result is None
+    assert any('Best Features' in message for message in caplog.messages)
+    assert (
+        f"Train Score: {expected['training_score']:.3f} "
+        f"+/- {expected['training_se']:.3f} (SE)"
+    ) in caplog.messages
+    assert (
+        f"CV Score: {expected['cv_score']:.3f} +/- {expected['cv_se']:.3f} (SE)"
+    ) in caplog.messages
+    assert any('Reliability Objective' in message for message in caplog.messages)
+    assert not any('Test Score:' in message for message in caplog.messages)
+
+
+def test_combinatorial_selection_display_best_rejects_out_of_range_row(
+    fitted_cs_stage_2,
+):
+    with pytest.warns(FutureWarning):
+        with pytest.raises(IndexError, match="'row' must be between 1 and"):
+            fitted_cs_stage_2.display_best(row=0)
 
 def test_wrapper_logging_level_controls_output(fitted_cs_stage_2, caplog):
     fitted_cs_stage_2.set_log_level('WARNING')
-    with pytest.raises(DeprecationWarning):
+    with pytest.warns(FutureWarning):
         with caplog.at_level(logging.INFO, logger='mlchem.ml.feature_selection.wrappers'):
             fitted_cs_stage_2.display_best(row=1)
     # At WARNING level, INFO logs should not appear
@@ -556,7 +577,7 @@ def test_wrapper_logging_level_controls_output(fitted_cs_stage_2, caplog):
 
     caplog.clear()
     fitted_cs_stage_2.set_log_level('INFO')
-    with pytest.raises(DeprecationWarning):
+    with pytest.warns(FutureWarning):
         with caplog.at_level(logging.INFO, logger='mlchem.ml.feature_selection.wrappers'):
             fitted_cs_stage_2.display_best(row=1)
 

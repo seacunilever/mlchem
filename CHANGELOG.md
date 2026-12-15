@@ -2,6 +2,22 @@
 
 All notable user-facing changes are documented in this file.
 
+## [Unreleased]
+
+### Changed
+
+- Keep the deprecated `CombinatorialSelection.display_best()` method usable with a `FutureWarning`; display the selected result row's stored training, CV, and reliability scores without refitting.
+- Warn when the deprecated `scripts/run_local_matrix.py --skip-install` flag is explicitly used and direct users to `--full-install`.
+
+### Fixed
+
+- Reject unsupported `behaviour` values in `calc_logD_HH()` instead of silently treating them as bases, and clarify the returned ionised-to-neutral ratio, fraction, and `logD`.
+- Remove `get_atomicDesc()`'s unconditional warning about its historical API change; its docstring continues to describe the current arguments and output.
+
+### Docs
+
+- Clarify that `ApplicabilityDomain` currently provides leverage-based diagnostics only.
+
 ## [1.2.14] - 2026-11-26
 
 ### Changed
