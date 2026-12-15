@@ -8,6 +8,7 @@ All notable user-facing changes are documented in this file.
 
 - Keep the deprecated `CombinatorialSelection.display_best()` method usable with a `FutureWarning`; display the selected result row's stored training, CV, and reliability scores without refitting.
 - Warn when the deprecated `scripts/run_local_matrix.py --skip-install` flag is explicitly used and direct users to `--full-install`.
+- Add PyArrow 26.0.1 to the runtime requirements so the checked-in Arrow-backed tutorial DataFrames load.
 
 ### Fixed
 
@@ -17,6 +18,7 @@ All notable user-facing changes are documented in this file.
 ### Docs
 
 - Clarify that `ApplicabilityDomain` currently provides leverage-based diagnostics only.
+- Refresh the tutorial notebooks to use current molecular descriptor, ChemicalSpace, feature-selection, ROC-AUC, MajorityVote, and SHAP workflows; remove stale error and result outputs.
 
 ## [1.2.14] - 2026-11-26
 
