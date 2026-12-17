@@ -358,7 +358,8 @@ draw_molecule : bool, default=True
     If False, only draws contours; caller is responsible for drawing the molecule.
     Useful when integrating with mlchem's draw_mol() to apply color options first.
 legend : str, default=''
-    Legacy parameter, kept for backwards compatibility but not used.
+    Deprecated legacy parameter with no effect. It will be removed in
+    mlchem v1.3.0.
     For gaussian contours, legends are added by the caller (mlchem's draw_mol)
     after rendering to ensure proper alignment with contours.
 **kwargs : dict
@@ -400,7 +401,7 @@ Examples
 			warnings.warn(
 				"The 'legend' parameter is deprecated and kept for backward compatibility only. "
 				"It has no effect. Legends should be added by the caller using mlchem's draw_mol() "
-				"after rendering contours. This parameter will be removed in a future version.",
+				"after rendering contours. It will be removed in mlchem v1.3.0.",
 				FutureWarning,
 				stacklevel=2,
 			)

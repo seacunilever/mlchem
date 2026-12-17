@@ -543,7 +543,7 @@ def test_combinatorial_selection_display_best_logs_summary(fitted_cs_stage_2, ca
     expected = fitted_cs_stage_2.df_results_stage2.iloc[0]
     caplog.clear()
 
-    with pytest.warns(FutureWarning, match='use df_results_stage2 directly'):
+    with pytest.warns(FutureWarning, match='removed in mlchem v1.3.0'):
         with caplog.at_level(logging.INFO, logger='mlchem.ml.feature_selection.wrappers'):
             result = fitted_cs_stage_2.display_best(row=1)
 
