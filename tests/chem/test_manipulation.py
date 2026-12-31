@@ -91,6 +91,25 @@ def test_create_molecule():
     assert mol is not None, "Failed to optimise molecule"
 
 
+def test_generate_smiles_respects_requested_count():
+    import random
+
+    from mlchem.chem.manipulation import MolGenerator
+
+    random.seed(1)
+    generator = MolGenerator()
+    generator.generate_smiles(
+        template_string='[#6][OX2H]',
+        n_molecules=10,
+        n_fragments=10,
+        n_substitutions=10,
+        attempt_limit=10000,
+        include_extremities=True,
+    )
+
+    assert len(generator.smiles_generated) == 10
+
+
 def test_create_molecule_rejects_unsupported_input_type():
     with pytest.raises(TypeError, match="'mol_input' argument"):
         create_molecule(object())  # type: ignore[arg-type]
