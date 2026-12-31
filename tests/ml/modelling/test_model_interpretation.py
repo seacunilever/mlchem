@@ -341,15 +341,17 @@ def test_shap_explainer_falls_back_for_native_categorical_xgboost():
 
 
 def test_shap_explainer_tree_load(shap_explainer_tree):
-    base_values = np.random.rand(100)
-    shap_values = np.random.rand(100, 10)
+    rng = np.random.default_rng(0)
+    base_values = rng.random(100)
+    shap_values = rng.random((100, 10))
     shap_explainer_tree.load(base_values, shap_values)
     assert np.array_equal(shap_explainer_tree.base_values, base_values)
     assert np.array_equal(shap_explainer_tree.shap_values, shap_values)
 
 def test_shap_explainer_notree_load(shap_explainer_notree):
-    base_values = np.random.rand(100)
-    shap_values = np.random.rand(100, 10)
+    rng = np.random.default_rng(1)
+    base_values = rng.random(100)
+    shap_values = rng.random((100, 10))
     shap_explainer_notree.load(base_values, shap_values)
     assert np.array_equal(shap_explainer_notree.base_values, base_values)
     assert np.array_equal(shap_explainer_notree.shap_values, shap_values)
@@ -569,7 +571,9 @@ def test_shap_explainer_decision_plot_accepts_3d_shap_layout(mock_decision_plot,
     explainer = ShapExplainer(estimator=estimator, data=X, y=y, is_tree=False)
     n_samples, n_features = X.shape
     explainer.base_values = np.array([0.1, 0.2])
-    explainer.shap_values = np.random.rand(n_samples, n_features, 2)
+    explainer.shap_values = np.random.default_rng(2).random(
+        (n_samples, n_features, 2)
+    )
 
     explainer.decision_plot(interval_lower=0.2, interval_upper=0.8)
     mock_initjs.assert_called_once()
@@ -578,11 +582,20 @@ def test_shap_explainer_decision_plot_accepts_3d_shap_layout(mock_decision_plot,
 
 @pytest.fixture
 def sample_data_descriptor_explainer():
-    np.random.seed(1)
-    X_train = pd.DataFrame(np.random.rand(40, 6), columns=[f'feature_{i}' for i in range(6)])
-    y_train = pd.DataFrame(np.random.rand(40, 1), columns=['target'])
-    X_test = pd.DataFrame(np.random.rand(20, 6), columns=[f'feature_{i}' for i in range(6)])
-    y_test = pd.DataFrame(np.random.rand(20, 1), columns=['target'])
+    rng = np.random.default_rng(1)
+    columns = [f'feature_{i}' for i in range(6)]
+    X_train = pd.DataFrame(rng.normal(size=(40, 6)), columns=columns)
+    X_test = pd.DataFrame(rng.normal(size=(20, 6)), columns=columns)
+    y_train = pd.DataFrame(
+        3 * X_train['feature_0'] - 2 * X_train['feature_1']
+        + rng.normal(scale=0.2, size=len(X_train)),
+        columns=['target'],
+    )
+    y_test = pd.DataFrame(
+        3 * X_test['feature_0'] - 2 * X_test['feature_1']
+        + rng.normal(scale=0.2, size=len(X_test)),
+        columns=['target'],
+    )
     return X_train, y_train, X_test, y_test
 
 @pytest.fixture
@@ -619,7 +632,11 @@ def test_descriptor_explainer_display(mock_show, stage_1_fitted_explainer):
     subset_index = 0
     stage_1_fitted_explainer.best_features = list(stage_1_fitted_explainer.df_results_stage_2.feature_subsets)[subset_index]
     # Mock the estimator's predict method to return a numpy array
-    mock_predict = MagicMock(return_value=np.random.rand(len(stage_1_fitted_explainer.target_train)))
+    mock_predict = MagicMock(
+        return_value=np.random.default_rng(3).random(
+            len(stage_1_fitted_explainer.target_train)
+        )
+    )
     stage_1_fitted_explainer.estimator.predict = mock_predict
     
     # Call the display method and check for the plot call

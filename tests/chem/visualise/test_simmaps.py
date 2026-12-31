@@ -49,7 +49,7 @@ def sample_molecule():
 @pytest.fixture
 def sample_estimator():
     # Create a simple RandomForestClassifier for testing
-    estimator = RandomForestClassifier()
+    estimator = RandomForestClassifier(random_state=0)
     # Fit the estimator with dummy data
     X = [[0, 0], [1, 1]]
     y = [0, 1]

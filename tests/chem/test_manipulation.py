@@ -96,16 +96,20 @@ def test_generate_smiles_respects_requested_count():
 
     from mlchem.chem.manipulation import MolGenerator
 
-    random.seed(1)
-    generator = MolGenerator()
-    generator.generate_smiles(
-        template_string='[#6][OX2H]',
-        n_molecules=10,
-        n_fragments=10,
-        n_substitutions=10,
-        attempt_limit=10000,
-        include_extremities=True,
-    )
+    random_state = random.getstate()
+    try:
+        random.seed(1)
+        generator = MolGenerator()
+        generator.generate_smiles(
+            template_string='[#6][OX2H]',
+            n_molecules=10,
+            n_fragments=10,
+            n_substitutions=10,
+            attempt_limit=10000,
+            include_extremities=True,
+        )
+    finally:
+        random.setstate(random_state)
 
     assert len(generator.smiles_generated) == 10
 
