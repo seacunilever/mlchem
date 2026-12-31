@@ -38,8 +38,11 @@ from mlchem.ml.preprocessing.dimensional_reduction import Compressor
 
 @pytest.fixture
 def sample_dataframe():
-    np.random.seed(1)
-    return pd.DataFrame(np.random.rand(30, 6), columns=[f'feature_{i}' for i in range(6)])
+    rng = np.random.default_rng(1)
+    return pd.DataFrame(
+        rng.random((30, 6)),
+        columns=[f'feature_{i}' for i in range(6)],
+    )
 
 @pytest.fixture
 def compressor(sample_dataframe):

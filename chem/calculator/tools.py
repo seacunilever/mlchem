@@ -160,7 +160,8 @@ Examples
 
 
 def calc_logD_HH(pH: float, logP: float, pKa: float,
-                 behaviour: Literal['acid', 'base']) -> tuple:
+                 behaviour: Literal['acid', 'base']
+                 ) -> tuple[float, float, float]:
     """
 Calculate the distribution coefficient (logD) at a given pH using
 the Henderson-Hasselbalch equation.
@@ -178,32 +179,39 @@ behaviour : {'acid', 'base'}
 
 Returns
 -------
-tuple
-    A tuple containing:
-    - Ion-neutral ratio (float)
-    - Ionised percentage (float)
-    - logD (float)
+tuple[float, float, float]
+    A tuple of ``(ionised_to_neutral_ratio, ionised_fraction, logD)``.
+    ``ionised_fraction`` ranges from 0 to 1.
+
+Raises
+------
+ValueError
+    If ``behaviour`` is neither ``'acid'`` nor ``'base'``.
 
 Examples
 --------
 >>> calc_logD_HH(7.4, 3.0, 4.5, 'acid')
 """
-
-
     # TODO: move from acid/base dichotomy and use
     # protonated/deprotonated forms instead
     import math
 
-    A = 1 if behaviour == 'acid' else -1
-    ion_neutral_ratio = 10 ** (A * (pH - pKa))
-    ionised_percentage = 1 - (1 / (ion_neutral_ratio + 1))
+    if behaviour == 'acid':
+        ionised_to_neutral_ratio = 10 ** (pH - pKa)
+    elif behaviour == 'base':
+        ionised_to_neutral_ratio = 10 ** (pKa - pH)
+    else:
+        raise ValueError(
+            "'behaviour' must be either 'acid' or 'base'; "
+            f"got {behaviour!r}."
+        )
 
-    # Cap the ion_neutral_ratio to 5000 to avoid extreme values
-    #ion_neutral_ratio = min(ion_neutral_ratio, 5000)
+    ionised_fraction = ionised_to_neutral_ratio / (
+        ionised_to_neutral_ratio + 1
+    )
+    logD = logP - math.log10(ionised_to_neutral_ratio + 1)
 
-    logD = logP - math.log10(ion_neutral_ratio + 1)
-
-    return ion_neutral_ratio, ionised_percentage, logD
+    return ionised_to_neutral_ratio, ionised_fraction, logD
 
 
 def calc_centroid(coordinates: np.ndarray,

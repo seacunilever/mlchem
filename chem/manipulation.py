@@ -3794,6 +3794,8 @@ None
                                           )
                                       self.pattern_atoms.append(pattern_result)
                                       count_molecules += 1
+                                      if count_molecules >= n_molecules:
+                                          break
                           except Exception:
                               pass
 

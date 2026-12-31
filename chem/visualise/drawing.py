@@ -1263,8 +1263,7 @@ Draw with circle-style weight map (atom-by-atom visualization):
                     colorMap=colourMap,
                     dash_negative=self.drawing_options['dashNegative'],
                     contour_colour=self.drawing_options['contourColour'],
-                    draw_molecule=True,  # Always draw molecule + contours for proper rendering
-                    legend=legend)
+                    draw_molecule=True)  # Always draw molecule + contours for proper rendering
 
             d2d.FinishDrawing()
             self.DrawingText = d2d.GetDrawingText()

@@ -2,6 +2,31 @@
 
 All notable user-facing changes are documented in this file.
 
+## [1.3.1] - 2026-12-31
+
+### Changed
+
+- Keep the deprecated `CombinatorialSelection.display_best()` method usable with a `FutureWarning` through v1.3.1; remove it in v1.4.0. It displays the selected result row's stored training, CV, and reliability scores without refitting.
+- Warn when the deprecated `scripts/run_local_matrix.py --skip-install` flag is explicitly used; remove the no-op flag in v1.4.0 and direct users to `--full-install`.
+- Schedule the deprecated `SimMaps.get_similarity_map_from_weights(..., legend=...)` parameter for removal in v1.4.0; add legends through `MolDrawer.draw_mol()` instead.
+- Keep these compatibility paths with deprecation warnings through v1.3.1, then remove them in v1.4.0.
+- Add PyArrow 26.0.1 to the runtime requirements so the checked-in Arrow-backed tutorial DataFrames load.
+
+### Fixed
+
+- Stop template-based `MolGenerator.generate_smiles()` once the requested molecule count is reached.
+- Reject unsupported `behaviour` values in `calc_logD_HH()` instead of silently treating them as bases, and clarify the returned ionised-to-neutral ratio, fraction, and `logD`.
+- Remove `get_atomicDesc()`'s unconditional warning about its historical API change; its docstring continues to describe the current arguments and output.
+
+### Docs
+
+- Clarify that `ApplicabilityDomain` currently provides leverage-based diagnostics only.
+- Refresh the tutorial notebooks to use current molecular descriptor, ChemicalSpace, feature-selection, ROC-AUC, MajorityVote, and SHAP workflows; remove stale error and result outputs.
+- Refresh the toy molecule dataset and regenerate its RDKit descriptors, descriptor workbook, and cluster assignments.
+- Add atom-level descriptors, custom drawing palettes, and highlighted SMARTS matches to the descriptor, drawing, and manipulation tutorials.
+- Reuse descriptor workbook sheets in the ChemicalSpace tutorial, combine descriptor sets, and use UMAP for the final 2-D projection. Refresh the interactive HTML demo.
+- Demonstrate chemical clustering with a compact UMAP/KMeans grid over two- and five-dimensional embeddings, original-space Tanimoto silhouette, a permutation null and hierarchical reference, and seed-stability checks. Compare two cluster-colored views and join the raw KMeans labels to descriptors by SMILES in the grouped cross-validation tutorial.
+
 ## [1.2.14] - 2026-11-26
 
 ### Changed

@@ -49,7 +49,7 @@ def sample_molecule():
 @pytest.fixture
 def sample_estimator():
     # Create a simple RandomForestClassifier for testing
-    estimator = RandomForestClassifier()
+    estimator = RandomForestClassifier(random_state=0)
     # Fit the estimator with dummy data
     X = [[0, 0], [1, 1]]
     y = [0, 1]
@@ -156,6 +156,17 @@ def test_get_similarity_map_from_weights_with_string_colormap():
         draw2d=draw2d,
     )
     assert returned is draw2d
+
+
+def test_get_similarity_map_from_weights_warns_for_legacy_legend():
+    molecule = create_molecule('CCO', is_3d=True)
+    with pytest.warns(FutureWarning, match='removed in mlchem v1.4.0'):
+        SimMaps.get_similarity_map_from_weights(
+            mol=molecule,
+            weights=[0.1, -0.2, 0.3],
+            draw2d=Draw.MolDraw2DCairo(150, 100),
+            legend='legacy legend',
+        )
 
 
 if __name__ == "__main__":

@@ -1848,23 +1848,10 @@ Shortlist individual models before evaluating ensemble combinations:
 
 class ApplicabilityDomain:
     """
-    A class to calculate the leverage of data points in a dataset for
-    applicability domain analysis.
+    Calculate leverage-based applicability-domain diagnostics.
 
-    The leverage is a measure of the influence of a data point in a
-    regression model. It helps identify
-    data points that have a significant impact on the model's
-    predictions. This class provides a method to calculate the leverage
-    values for a given dataset and determine whether each data point is
-    within the applicability domain based on a threshold.
-
-    Methods:
-    ---------
-    leverage(X: np.ndarray):
-        Calculates the leverage values for the 
-        given dataset and determines whether each data point is within the
-        applicability domain based on a threshold.
-
+    The class currently exposes only :meth:`leverage`; it does not fit or
+    retain a model and does not implement other applicability-domain methods.
     """
 
     @staticmethod

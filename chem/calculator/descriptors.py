@@ -558,14 +558,6 @@ Examples
 --------
 >>> get_atomicDesc(mol_input="CC(=O)O", max_atoms=30)
 """
-    message = (
-        "In v1.1.4, get_atomicDesc changed arguments and output style: it now "
-        "calculates descriptors for all atoms in a molecule and returns one row per "
-        "atom. Use max_atoms and pad_value to cap or pad the output matrix; atom_index "
-        "is no longer part of the supported calling style."
-    )
-    warnings.warn(message, UserWarning, stacklevel=2)
-
     if max_atoms is not None:
         if not isinstance(max_atoms, int) or isinstance(max_atoms, bool) or max_atoms <= 0:
             raise ValueError("'max_atoms' must be None or a positive integer.")

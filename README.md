@@ -178,7 +178,7 @@ platforms; original labels in plots and data are unchanged. Inspect
 `space.df_compressed['MOLFILE']` for image paths. Do not reconstruct paths from
 class labels or rename folders behind the prepared dataframe.
 
-Version 1.2.14 must be installed in the **notebook kernel's** environment, not
+Version 1.3.1 must be installed in the **notebook kernel's** environment, not
 just the shell's default Python. Before publication, install this source checkout
 from a Python 3.12 notebook (substitute your actual repository path):
 
@@ -192,11 +192,11 @@ Restart the kernel, then verify the installed version and imported location:
 from importlib.metadata import version
 import mlchem
 
-print(version('mlchem-ul'))  # 1.2.14
+print(version('mlchem-ul'))  # 1.3.1
 print(mlchem.__file__)
 ```
 
-After 1.2.14 is published, use `%pip install --upgrade mlchem-ul==1.2.14`
+After 1.3.1 is published, use `%pip install --upgrade mlchem-ul==1.3.1`
 instead. Updating the source/version alone does not publish to PyPI or update
 another notebook environment.
 

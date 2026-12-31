@@ -1218,7 +1218,8 @@ class CombinatorialSelection:
     ``fit_stage_2()``: Refine the stage 1 winners in a second combinatorial
     pass.
 
-    ``display_best()``: **DEPRECATED** Fit and report the best subset from stage 2.
+    ``display_best()``: **DEPRECATED; removal planned for v1.4.0.** Log a
+    stage-two result row; prefer inspecting ``df_results_stage2`` directly.
 
     Attributes
     ----------
@@ -2181,71 +2182,44 @@ class CombinatorialSelection:
 
         Notes
         -----
-        This deprecated method immediately raises ``DeprecationWarning``.
-        After :meth:`fit_stage_2`, inspect ``df_results_stage2`` directly.
-
-        Examples
-        --------
-        >>> from sklearn.linear_model import LogisticRegression
-        >>> from sklearn.metrics import accuracy_score
-        >>> selector = CombinatorialSelection(
-        ...     estimator=LogisticRegression(),
-        ...     metric=accuracy_score,
-        ... )
-        >>> try:
-        ...     selector.display_best()
-        ... except DeprecationWarning as exc:
-        ...     print(str(exc))
-        display_best() is deprecated and will be removed in a future version. Please use the results DataFrame directly.
+        This method remains available for compatibility and emits a
+        ``FutureWarning``. After :meth:`fit_stage_2`, prefer inspecting
+        ``df_results_stage2`` directly. Combinatorial selection has no
+        separate test set, so this method reports training and CV results only.
+        The method will be removed in mlchem v1.4.0.
         """
-        raise DeprecationWarning("display_best() is deprecated and will be removed in a future version."
-                                 " Please use the results DataFrame directly.")
+        warnings.warn(
+            "display_best() is deprecated; use df_results_stage2 directly. "
+            "This method will be removed in mlchem v1.4.0.",
+            FutureWarning,
+            stacklevel=2,
+        )
+
+        if row < 1 or row > len(self.df_results_stage2):
+            raise IndexError(
+                f"'row' must be between 1 and {len(self.df_results_stage2)}."
+            )
 
         self.record = self.df_results_stage2.iloc[row - 1]
         self.best_cols = self.record['feature_subsets']
 
-        # Fit the estimator on the best feature subset
-        self.estimator.fit(self.train_set[self.best_cols], self.y_train)
-        # Perform cross-validation
-        self.cv_performance = crossval(
-            self.estimator,
-            self.train_set[self.best_cols],
-            self.y_train,
-            self.metric,
-            5,
-            self.task_type,
-            **({'cv_indices': self._resolved_cv_indices} if getattr(self, '_resolved_cv_indices', None) is not None else {}),
-            response_method=self.response_method,
-        )
-
-        # Display results through logger
         self._log(logging.INFO, '# of Features: %d', len(self.best_cols))
         self._log(logging.INFO, 'Best Features: %s', self.best_cols)
         self._log(
             logging.INFO,
-            'Train Score: %.3f',
-            _score_estimator(
-                self.metric,
-                self.estimator,
-                self.train_set[self.best_cols],
-                self.y_train,
-                self.response_method,
-            ),
+            'Train Score: %.3f +/- %.3f (SE)',
+            self.record['training_score'],
+            self.record['training_se'],
         )
         self._log(
             logging.INFO,
-            'CV Score: %.3f +- %.3f',
-            self.cv_performance.mean(),
-            self.cv_performance.std(),
+            'CV Score: %.3f +/- %.3f (SE)',
+            self.record['cv_score'],
+            self.record['cv_se'],
         )
         self._log(
             logging.INFO,
-            'Test Score: %.3f',
-            _score_estimator(
-                self.metric,
-                self.estimator,
-                self.test_set[self.best_cols],
-                self.y_test,
-                self.response_method,
-            ),
+            'Reliability Objective (higher is better): %.3f +/- %.3f (SE)',
+            self.record['reliability_score'],
+            self.record['reliability_se'],
         )
