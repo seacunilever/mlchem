@@ -56,7 +56,7 @@ jobs:
           if [ "${{ matrix.python-version }}" = "3.12" ]; then
             python -m pytest -q tests --cov=mlchem --cov-config=.coveragerc --cov-branch --cov-report=term --cov-report=xml:coverage.xml
           else
-            pytest -vv tests
+            python -m pytest -vv tests
           fi
 
       - name: Guard against generated test artifacts
