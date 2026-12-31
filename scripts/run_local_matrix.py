@@ -359,7 +359,7 @@ def main() -> int:
         "--skip-install",
         action="store_true",
         help=(
-            "Deprecated no-op compatibility flag; removed in v1.3.0. Use "
+            "Deprecated no-op compatibility flag; will be removed in v1.4.0. Use "
             "--full-install to run installation steps."
         ),
     )
@@ -393,7 +393,7 @@ def main() -> int:
     if args.skip_install:
         warnings.warn(
             "--skip-install is deprecated and has no effect; it will be removed "
-            "in v1.3.0. Installation is skipped by default; use --full-install "
+            "in v1.4.0. Installation is skipped by default; use --full-install "
             "to enable installation.",
             FutureWarning,
             stacklevel=2,

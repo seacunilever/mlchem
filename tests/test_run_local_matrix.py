@@ -16,6 +16,6 @@ def test_skip_install_flag_warns_and_keeps_default_behavior(monkeypatch):
     monkeypatch.setattr(run_local_matrix, 'run_matrix', run_matrix)
     monkeypatch.setattr(run_local_matrix, 'print_summary', lambda _: None)
 
-    with pytest.warns(FutureWarning, match='removed in v1.3.0'):
+    with pytest.warns(FutureWarning, match='removed in v1.4.0'):
         assert run_local_matrix.main() == 0
     assert observed['skip_install'] is True

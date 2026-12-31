@@ -5,12 +5,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mlchem.ml.modelling.model_evaluation &#8212; mlchem 1.2.14 documentation</title>
+    <title>mlchem.ml.modelling.model_evaluation &#8212; mlchem 1.3.1 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/bizstyle.css?v=5283bb3d" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=b853d5b0" />
     
-    <script src="../../../../_static/documentation_options.js?v=ee831423"></script>
+    <script src="../../../../_static/documentation_options.js?v=bb516dca"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/bizstyle.js"></script>
@@ -30,7 +30,7 @@
         <li class="right" >
           <a href="../../../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../../../index.html">mlchem 1.2.14 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../../../index.html">mlchem 1.3.1 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../../index.html" accesskey="U">Module code</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">mlchem.ml.modelling.model_evaluation</a></li> 
       </ul>
@@ -1924,23 +1924,10 @@
 <a class="viewcode-back" href="../../../../mlchem.ml.modelling.html#mlchem.ml.modelling.model_evaluation.ApplicabilityDomain">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ApplicabilityDomain</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    A class to calculate the leverage of data points in a dataset for</span>
-<span class="sd">    applicability domain analysis.</span>
+<span class="sd">    Calculate leverage-based applicability-domain diagnostics.</span>
 
-<span class="sd">    The leverage is a measure of the influence of a data point in a</span>
-<span class="sd">    regression model. It helps identify</span>
-<span class="sd">    data points that have a significant impact on the model&#39;s</span>
-<span class="sd">    predictions. This class provides a method to calculate the leverage</span>
-<span class="sd">    values for a given dataset and determine whether each data point is</span>
-<span class="sd">    within the applicability domain based on a threshold.</span>
-
-<span class="sd">    Methods:</span>
-<span class="sd">    ---------</span>
-<span class="sd">    leverage(X: np.ndarray):</span>
-<span class="sd">        Calculates the leverage values for the </span>
-<span class="sd">        given dataset and determines whether each data point is within the</span>
-<span class="sd">        applicability domain based on a threshold.</span>
-
+<span class="sd">    The class currently exposes only :meth:`leverage`; it does not fit or</span>
+<span class="sd">    retain a model and does not implement other applicability-domain methods.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
 <div class="viewcode-block" id="ApplicabilityDomain.leverage">
@@ -2031,7 +2018,7 @@
         <li class="right" >
           <a href="../../../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../../../index.html">mlchem 1.2.14 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../../../index.html">mlchem 1.3.1 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../../index.html" >Module code</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">mlchem.ml.modelling.model_evaluation</a></li> 
       </ul>

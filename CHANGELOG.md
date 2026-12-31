@@ -2,18 +2,19 @@
 
 All notable user-facing changes are documented in this file.
 
-## [Unreleased]
+## [1.3.1] - 2026-12-31
 
 ### Changed
 
-- Keep the deprecated `CombinatorialSelection.display_best()` method usable with a `FutureWarning` through v1.2.18; remove it in v1.3.0. It displays the selected result row's stored training, CV, and reliability scores without refitting.
-- Warn when the deprecated `scripts/run_local_matrix.py --skip-install` flag is explicitly used; remove the no-op flag in v1.3.0 and direct users to `--full-install`.
-- Schedule the deprecated `SimMaps.get_similarity_map_from_weights(..., legend=...)` parameter for removal in v1.3.0; add legends through `MolDrawer.draw_mol()` instead.
-- Set v1.2.18 as the deprecation milestone and v1.3.0 as the removal target for these compatibility paths.
+- Keep the deprecated `CombinatorialSelection.display_best()` method usable with a `FutureWarning` through v1.3.1; remove it in v1.4.0. It displays the selected result row's stored training, CV, and reliability scores without refitting.
+- Warn when the deprecated `scripts/run_local_matrix.py --skip-install` flag is explicitly used; remove the no-op flag in v1.4.0 and direct users to `--full-install`.
+- Schedule the deprecated `SimMaps.get_similarity_map_from_weights(..., legend=...)` parameter for removal in v1.4.0; add legends through `MolDrawer.draw_mol()` instead.
+- Keep these compatibility paths with deprecation warnings through v1.3.1, then remove them in v1.4.0.
 - Add PyArrow 26.0.1 to the runtime requirements so the checked-in Arrow-backed tutorial DataFrames load.
 
 ### Fixed
 
+- Stop template-based `MolGenerator.generate_smiles()` once the requested molecule count is reached.
 - Reject unsupported `behaviour` values in `calc_logD_HH()` instead of silently treating them as bases, and clarify the returned ionised-to-neutral ratio, fraction, and `logD`.
 - Remove `get_atomicDesc()`'s unconditional warning about its historical API change; its docstring continues to describe the current arguments and output.
 

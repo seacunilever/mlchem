@@ -160,7 +160,7 @@ def test_get_similarity_map_from_weights_with_string_colormap():
 
 def test_get_similarity_map_from_weights_warns_for_legacy_legend():
     molecule = create_molecule('CCO', is_3d=True)
-    with pytest.warns(FutureWarning, match='removed in mlchem v1.3.0'):
+    with pytest.warns(FutureWarning, match='removed in mlchem v1.4.0'):
         SimMaps.get_similarity_map_from_weights(
             mol=molecule,
             weights=[0.1, -0.2, 0.3],

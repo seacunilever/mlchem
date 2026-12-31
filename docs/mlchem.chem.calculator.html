@@ -6,12 +6,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>mlchem.chem.calculator package &#8212; mlchem 1.2.14 documentation</title>
+    <title>mlchem.chem.calculator package &#8212; mlchem 1.3.1 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="_static/bizstyle.css?v=5283bb3d" />
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=b853d5b0" />
     
-    <script src="_static/documentation_options.js?v=ee831423"></script>
+    <script src="_static/documentation_options.js?v=bb516dca"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/bizstyle.js"></script>
@@ -39,7 +39,7 @@
         <li class="right" >
           <a href="mlchem.chem.html" title="mlchem.chem package"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">mlchem 1.2.14 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">mlchem 1.3.1 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="modules.html" ><strong>mlchem package</strong></a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="mlchem.html" ><strong>chem and ml subpackages</strong></a> &#187;</li>
           <li class="nav-item nav-item-3"><a href="mlchem.chem.html" accesskey="U"><strong>mlchem.chem package</strong></a> &#187;</li>
@@ -467,7 +467,7 @@ computation - only the relative energy gaps affect the result.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="mlchem.chem.calculator.tools.calc_logD_HH">
-<span class="sig-name descname"><span class="pre">calc_logD_HH</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pH</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logP</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pKa</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">behaviour</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'acid'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'base'</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span></span></span><a class="reference internal" href="_modules/mlchem/chem/calculator/tools.html#calc_logD_HH"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mlchem.chem.calculator.tools.calc_logD_HH" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">calc_logD_HH</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pH</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logP</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pKa</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">behaviour</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'acid'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'base'</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/mlchem/chem/calculator/tools.html#calc_logD_HH"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mlchem.chem.calculator.tools.calc_logD_HH" title="Link to this definition">¶</a></dt>
 <dd><p>Calculate the distribution coefficient (logD) at a given pH using
 the Henderson-Hasselbalch equation.</p>
 <dl class="field-list simple">
@@ -480,13 +480,14 @@ the Henderson-Hasselbalch equation.</p>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>A tuple containing:
-- Ion-neutral ratio (float)
-- Ionised percentage (float)
-- logD (float)</p>
+<dd class="field-even"><p>A tuple of <code class="docutils literal notranslate"><span class="pre">(ionised_to_neutral_ratio,</span> <span class="pre">ionised_fraction,</span> <span class="pre">logD)</span></code>.
+<code class="docutils literal notranslate"><span class="pre">ionised_fraction</span></code> ranges from 0 to 1.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>tuple</p>
+<dd class="field-odd"><p>tuple[float, float, float]</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">behaviour</span></code> is neither <code class="docutils literal notranslate"><span class="pre">'acid'</span></code> nor <code class="docutils literal notranslate"><span class="pre">'base'</span></code>.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
@@ -690,7 +691,7 @@ elements in the input array.</p>
         <li class="right" >
           <a href="mlchem.chem.html" title="mlchem.chem package"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">mlchem 1.2.14 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">mlchem 1.3.1 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="modules.html" ><strong>mlchem package</strong></a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="mlchem.html" ><strong>chem and ml subpackages</strong></a> &#187;</li>
           <li class="nav-item nav-item-3"><a href="mlchem.chem.html" ><strong>mlchem.chem package</strong></a> &#187;</li>

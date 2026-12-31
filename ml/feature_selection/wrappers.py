@@ -1218,7 +1218,7 @@ class CombinatorialSelection:
     ``fit_stage_2()``: Refine the stage 1 winners in a second combinatorial
     pass.
 
-    ``display_best()``: **DEPRECATED; removal planned for v1.3.0.** Log a
+    ``display_best()``: **DEPRECATED; removal planned for v1.4.0.** Log a
     stage-two result row; prefer inspecting ``df_results_stage2`` directly.
 
     Attributes
@@ -2186,11 +2186,11 @@ class CombinatorialSelection:
         ``FutureWarning``. After :meth:`fit_stage_2`, prefer inspecting
         ``df_results_stage2`` directly. Combinatorial selection has no
         separate test set, so this method reports training and CV results only.
-        The method will be removed in mlchem v1.3.0.
+        The method will be removed in mlchem v1.4.0.
         """
         warnings.warn(
             "display_best() is deprecated; use df_results_stage2 directly. "
-            "This method will be removed in mlchem v1.3.0.",
+            "This method will be removed in mlchem v1.4.0.",
             FutureWarning,
             stacklevel=2,
         )
